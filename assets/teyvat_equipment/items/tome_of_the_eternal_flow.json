@@ -1,0 +1,14 @@
+{
+ "model": {
+  "type": "minecraft:condition",
+  "property": "teyvat_equipment:fully_upgraded",
+  "on_true": {
+   "type": "minecraft:model",
+   "model": "teyvat_equipment:item/tome_of_the_eternal_flow_s"
+  },
+  "on_false": {
+   "type": "minecraft:model",
+   "model": "teyvat_equipment:item/tome_of_the_eternal_flow"
+  }
+ }
+}

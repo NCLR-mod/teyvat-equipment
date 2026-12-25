@@ -1,0 +1,15 @@
+id = "teyvat_equipment"
+name = "Teyvat Equipment"
+version = "1.0.0-horizon.1"
+description = "Genshin-style weapons, armor, enhancement, refinement and elemental skills, ported from the Java source."
+authors = ["Gu0che (original); Horizon port"]
+license = "MIT"
+homepage = "https://github.com/Gu0che/teyvat-equipment-neoforge"
+api = "0.2"
+side = "both"
+capabilities = ["registries"]
+wasm_call_budget_ms = 5000
+
+[wasm]
+sha512 = "e82b36a370df5d8d1423c48e807686bf2f183c4624597e90723abe9593330b1e6b7fafdbf0b896b78cf02720bb0b79927443af4742415e0b36240fb61d5b5426"
+toolchain = "1.99.1 58cf8f9c35b355199727627d07ae34a4e2846d67"

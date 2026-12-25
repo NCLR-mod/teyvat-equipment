@@ -1,0 +1,13 @@
+{
+ "template": "minecraft:netherite_leggings",
+ "components": {
+  "minecraft:item_model": "teyvat_equipment:primogem_leggings",
+  "minecraft:equippable": {
+   "slot": "legs",
+   "asset_id": "teyvat_equipment:primogem"
+  },
+  "minecraft:max_damage": 555,
+  "!minecraft:repairable": {}
+ },
+ "max_stack_size": 1
+}

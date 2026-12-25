@@ -1,0 +1,13 @@
+{
+ "template": "minecraft:netherite_boots",
+ "components": {
+  "minecraft:item_model": "teyvat_equipment:primogem_boots",
+  "minecraft:equippable": {
+   "slot": "feet",
+   "asset_id": "teyvat_equipment:primogem"
+  },
+  "minecraft:max_damage": 481,
+  "!minecraft:repairable": {}
+ },
+ "max_stack_size": 1
+}
