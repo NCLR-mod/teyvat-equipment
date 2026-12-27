@@ -245,6 +245,9 @@ impl Hooks for Mod {
         for def in defs::WEAPONS {
             let full = format!("teyvat_equipment:{}", def.id);
             let key = r.item_key(&full);
+            if def.id == "ice_vortex_blade" || def.id == "lightfall_blade" {
+                client::remember_weapon_key(def.id, key);
+            }
             r.item_part(key, WeaponPart { def });
             let mut keys = memo(&WEAPON_KEYS);
             if !keys.contains(&key) {
@@ -284,6 +287,14 @@ impl Hooks for Mod {
 
     fn register_entity_renderers(&self, _context: &RegistrationContext, event: &mut RegisterEntityRenderersEvent<'_>) {
         client::register_renderers(event);
+    }
+
+    fn input_key(&self, host: &mut dyn ClientHost, event: &mut InputKeyEvent<'_>) {
+        client::on_input_key(host, event);
+    }
+
+    fn client_tick_post(&self, host: &mut dyn ClientHost, event: &mut ClientTickPostEvent) {
+        client::on_client_tick(host, event);
     }
 
     fn register_commands(&self, _host: &mut dyn ServerHost, event: &mut RegisterCommandsEvent<'_>) {

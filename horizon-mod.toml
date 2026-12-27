@@ -1,6 +1,6 @@
 id = "teyvat_equipment"
 name = "Teyvat Equipment"
-version = "1.0.0-horizon.2"
+version = "1.0.0-horizon.3"
 description = "Genshin-style weapons, armor, enhancement, refinement and elemental skills, ported from the Java source."
 authors = ["Gu0che (original); Horizon port"]
 license = "MIT"
