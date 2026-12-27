@@ -1,0 +1,14 @@
+{
+  "replace": false,
+  "values": [
+    {
+      "id": "teyvatdelight:yeboshi",
+      "required": false
+    },
+    {
+      "id": "teyvatdelight:noctilucous_jade",
+      "required": false
+    },
+    "minecraft:diamond_block"
+  ]
+}

@@ -6,8 +6,13 @@
 //! 5, or 2 for five-star weapons), per-weapon attack damage/speed, weapon
 //! passives, elemental energy and active skills/bursts, plus tooltip, item bar
 //! and model switching for fully upgraded weapons.
+mod client;
 mod combat;
+mod commands;
+mod config;
 mod defs;
+mod effects;
+mod recycling;
 mod smithing;
 mod state;
 
@@ -246,6 +251,52 @@ impl Hooks for Mod {
                 keys.push(key);
             }
         }
-        combat::register_particles(r);
+        effects::register_particles(r);
+        effects::register_entities(r);
+        // Client key bindings matching the Java mod's skill/burst inputs.
+        r.register_key_mapping(
+            KeyRegistration::new("skill", "key.keyboard.r")
+                .label("key.teyvat_equipment.skill")
+                .category("key.teyvat_equipment"),
+        );
+        r.register_key_mapping(
+            KeyRegistration::new("burst", "key.keyboard.g")
+                .label("key.teyvat_equipment.burst")
+                .category("key.teyvat_equipment"),
+        );
     }
+
+    fn register_configs(&self, _host: HostSide, event: &mut RegisterConfigsEvent<'_>) {
+        event.configs.push(Config::new("teyvat_equipment", ConfigKind::Common, config::DEFAULT_TEXT));
+    }
+
+    fn config_loading(&self, _host: HostSide, event: &mut ConfigLoadingEvent<'_>) {
+        if event.config.mod_id == "teyvat_equipment" {
+            config::apply_text(&event.config.text);
+        }
+    }
+
+    fn config_reloading(&self, _host: HostSide, event: &mut ConfigReloadingEvent<'_>) {
+        if event.config.mod_id == "teyvat_equipment" {
+            config::apply_text(&event.config.text);
+        }
+    }
+
+    fn register_entity_renderers(&self, _context: &RegistrationContext, event: &mut RegisterEntityRenderersEvent<'_>) {
+        client::register_renderers(event);
+    }
+
+    fn register_commands(&self, _host: &mut dyn ServerHost, event: &mut RegisterCommandsEvent<'_>) {
+        commands::register(event.commands);
+    }
+
+    fn run_mod_command(&self, host: &mut dyn ServerHost, event: &mut RunModCommandEvent<'_>) -> Flow {
+        commands::run(host, event)
+    }
+
+    fn server_tick(&self, host: &mut dyn ServerHost, event: &mut ServerTickEvent<'_>) {
+        effects::server_tick(host, event);
+        recycling::server_tick(host, event);
+    }
+
 }

@@ -1,0 +1,14 @@
+{
+  "replace": false,
+  "values": [
+    {
+      "id": "teyvatdelight:shipo",
+      "required": false
+    },
+    {
+      "id": "teyvatdelight:cor_lapis",
+      "required": false
+    },
+    "minecraft:lapis_block"
+  ]
+}

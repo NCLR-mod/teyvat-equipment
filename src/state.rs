@@ -134,24 +134,18 @@ impl State {
 
 /// XP a material adds towards enhancement, from the Java config defaults.
 pub fn material_xp(id: &str) -> i32 {
-    match id.strip_prefix("minecraft:").unwrap_or(id) {
-        "copper_ingot" => 5,
-        "amethyst_shard" => 10,
-        "iron_ingot" => 20,
-        "gold_ingot" => 40,
-        "diamond" => 80,
-        _ => 0,
-    }
+    crate::config::material_xp(id)
 }
 
 /// Experience needed to reach the next enhancement level (levels 0 → 1 … 9 → 10).
 pub const ENHANCEMENT_COSTS: [i32; 10] = [80, 110, 150, 200, 260, 340, 430, 530, 640, 1280];
 
 pub fn xp_for_level(enhancement: i32) -> i32 {
+    let costs = crate::config::get().level_costs;
     if enhancement < 0 {
-        return ENHANCEMENT_COSTS[0];
+        return costs[0];
     }
-    ENHANCEMENT_COSTS.get(enhancement as usize).copied().unwrap_or(ENHANCEMENT_COSTS[9])
+    costs.get(enhancement as usize).copied().unwrap_or(costs[9])
 }
 
 /// Adds experience and raises enhancement as far as the XP allows.
